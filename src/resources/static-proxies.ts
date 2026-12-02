@@ -6,7 +6,7 @@ import * as Core from '../core';
 
 export class StaticProxies extends APIResource {
   /**
-   * List the IDs of static proxies assigned to your organization, newest first.
+   * List the static proxies assigned to your organization, newest first.
    */
   list(
     query?: StaticProxyListParams,
@@ -24,11 +24,27 @@ export class StaticProxies extends APIResource {
   }
 }
 
+/**
+ * A static proxy assigned to you.
+ */
+export interface StaticProxy {
+  /**
+   * Use as proxyId when creating a session.
+   */
+  id: string;
+
+  /**
+   * The IP address websites see for this proxy. Omitted until Browserbase has
+   * checked the proxy.
+   */
+  ip?: string;
+}
+
 export interface StaticProxyListResponse {
   /**
-   * IDs of your static proxies. Use as proxyId when creating a session.
+   * Your static proxies.
    */
-  data: Array<string>;
+  data: Array<StaticProxy>;
 
   limit: number;
 
@@ -46,6 +62,7 @@ export interface StaticProxyListParams {
 
 export declare namespace StaticProxies {
   export {
+    type StaticProxy as StaticProxy,
     type StaticProxyListResponse as StaticProxyListResponse,
     type StaticProxyListParams as StaticProxyListParams,
   };

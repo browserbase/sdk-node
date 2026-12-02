@@ -49,7 +49,12 @@ import {
   Secrets,
   SecretsKeypair,
 } from './resources/secrets';
-import { StaticProxies, StaticProxyListParams, StaticProxyListResponse } from './resources/static-proxies';
+import {
+  StaticProxies,
+  StaticProxy,
+  StaticProxyListParams,
+  StaticProxyListResponse,
+} from './resources/static-proxies';
 import {
   Webhook,
   WebhookCreateParams,
@@ -370,6 +375,7 @@ export declare namespace Browserbase {
 
   export {
     StaticProxies as StaticProxies,
+    type StaticProxy as StaticProxy,
     type StaticProxyListResponse as StaticProxyListResponse,
     type StaticProxyListParams as StaticProxyListParams,
   };

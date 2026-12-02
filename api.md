@@ -135,6 +135,7 @@ Methods:
 
 Types:
 
+- <code><a href="./src/resources/static-proxies.ts">StaticProxy</a></code>
 - <code><a href="./src/resources/static-proxies.ts">StaticProxyListResponse</a></code>
 
 Methods:
