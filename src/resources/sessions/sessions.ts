@@ -154,6 +154,11 @@ export interface Session {
   endedAt?: string;
 
   /**
+   * Size of the browser used for the session.
+   */
+  size?: 'regular' | 'large' | 'xlarge';
+
+  /**
    * Arbitrary user metadata to attach to the session. To learn more about user
    * metadata, see [User Metadata](/features/sessions#user-metadata).
    */
@@ -300,6 +305,13 @@ export interface SessionCreateParams {
   region?: 'us-west-2' | 'us-east-1' | 'eu-central-1' | 'ap-southeast-1';
 
   /**
+   * Set to true to load the browser extension the Stagehand SDK uses, provided by
+   * Browserbase, into the session. A Stagehand client can pass an object with its
+   * details instead, which also loads it.
+   */
+  stagehand?: SessionCreateParams.StagehandSettings | boolean;
+
+  /**
    * Duration in seconds after which the session will automatically end. Defaults to
    * the Project's `defaultTimeout`. Minimum 60 seconds, maximum 21600 seconds (6
    * hours).
@@ -358,10 +370,9 @@ export namespace SessionCreateParams {
     extensionId?: string;
 
     /**
-     * Enable or disable ignoring of certificate errors in the browser. Defaults to
-     * `false`, so TLS certificate validation is enforced; set to `true` to ignore
-     * certificate errors (for example, to reach hosts with expired or self-signed
-     * certificates).
+     * Set `true` to ignore TLS certificate errors in the browser session (for example,
+     * to reach hosts with expired or self-signed certificates). When omitted, your
+     * project's default applies.
      */
     ignoreCertificateErrors?: boolean;
 
@@ -388,6 +399,12 @@ export namespace SessionCreateParams {
      * enforces it only when navigation policy enforcement is enabled for the project.
      */
     riskPolicyId?: string;
+
+    /**
+     * Size of the browser. Larger sizes provide more resources to improve performance
+     * for intensive tasks. Defaults to `regular`.
+     */
+    size?: 'regular' | 'large' | 'xlarge';
 
     /**
      * Enable or disable captcha solving in the browser. Defaults to `true`.
@@ -524,6 +541,45 @@ export namespace SessionCreateParams {
      * The TLS certificate IDs to trust. Optional.
      */
     caCertificates?: Array<string>;
+  }
+
+  /**
+   * Details a Stagehand client sends about itself. The API returns 400 for keys it
+   * does not recognize.
+   */
+  export interface StagehandSettings {
+    /**
+     * The Stagehand client that created the session.
+     */
+    clientInfo?: StagehandSettings.ClientInfo;
+
+    /**
+     * SHA-256 fingerprint of the Stagehand extension build the client ships with, as
+     * 64 lowercase hex characters. The API does not verify it.
+     */
+    extensionFingerprint?: string;
+
+    /**
+     * The Stagehand protocol version the client speaks, as a SemVer 2.0.0 string.
+     */
+    protocolVersion?: string;
+  }
+
+  export namespace StagehandSettings {
+    /**
+     * The Stagehand client that created the session.
+     */
+    export interface ClientInfo {
+      /**
+       * Name of the Stagehand client.
+       */
+      name: string;
+
+      /**
+       * Version of the Stagehand client.
+       */
+      version: string;
+    }
   }
 }
 

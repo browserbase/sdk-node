@@ -1,5 +1,51 @@
 # Changelog
 
+## [2.30.0](https://github.com/browserbase/sdk-node/compare/v2.29.0...v2.30.0) (2026-12-01)
+
+
+### Features
+
+* **api:** fetch accepts allowedDomains ([#258](https://github.com/browserbase/sdk-node/issues/258)) ([e9e8798](https://github.com/browserbase/sdk-node/commit/e9e879841bb6b7ec74073c8ba31779dca0e185f2))
+* **api:** webhooks can subscribe to sessions.navigations.blocked ([#260](https://github.com/browserbase/sdk-node/issues/260)) ([b100c2d](https://github.com/browserbase/sdk-node/commit/b100c2dbc5e2e67bfb6607825b31158a7a31670d))
+
+## [2.29.0](https://github.com/browserbase/sdk-node/compare/v2.28.0...v2.29.0) (2026-11-19)
+
+
+### Features
+
+* **api:** Clarify certificate error descriptions in Sessions and Agents APIs ([11a8e46](https://github.com/browserbase/sdk-node/commit/11a8e463ffcb73903fd1afc499b2470e1fc3cde7))
+* **api:** Add browser size selection with `regular`, `large`, and `xlarge` options. ([354f6d3](https://github.com/browserbase/sdk-node/commit/354f6d331b6b9d51e23011b637505ebf2794bbc8))
+
+
+### Build System
+
+* **deps-dev:** bump adm-zip from 0.5.16 to 0.6.1 ([#248](https://github.com/browserbase/sdk-node/issues/248)) ([dc3e35e](https://github.com/browserbase/sdk-node/commit/dc3e35eaa7f0aa8c8863dc52673b383c78156cc8))
+* **deps:** bump @babel/core from 7.28.6 to 7.29.13 ([#255](https://github.com/browserbase/sdk-node/issues/255)) ([df6ef1a](https://github.com/browserbase/sdk-node/commit/df6ef1ac7fa6d205be469183d2477b63d826fc9c))
+* **deps:** bump brace-expansion from 1.1.12 to 1.1.22 ([#252](https://github.com/browserbase/sdk-node/issues/252)) ([b5a1783](https://github.com/browserbase/sdk-node/commit/b5a1783c5d1fd433e7febcff1b2f07a9be7a3c42))
+* **deps:** bump browserslist from 4.28.1 to 4.29.6 ([#249](https://github.com/browserbase/sdk-node/issues/249)) ([7c8ab2b](https://github.com/browserbase/sdk-node/commit/7c8ab2bc65f1d0d25e1bc64ff733205d97590a8a))
+* **deps:** bump flatted from 3.2.7 to 3.4.4 ([#256](https://github.com/browserbase/sdk-node/issues/256)) ([34dc19b](https://github.com/browserbase/sdk-node/commit/34dc19bf4ce8d89983e36f73c206d4b9237d01c9))
+* **deps:** bump form-data from 4.0.4 to 4.0.6 ([#254](https://github.com/browserbase/sdk-node/issues/254)) ([d702ded](https://github.com/browserbase/sdk-node/commit/d702ded0e1aa91e70621d7ad1338b1f7bdb3ab7f))
+* **deps:** bump js-yaml from 3.14.2 to 3.15.2 ([#250](https://github.com/browserbase/sdk-node/issues/250)) ([92ee962](https://github.com/browserbase/sdk-node/commit/92ee96211a65d6aa11bed47f4c5a79f440eb32f8))
+* **deps:** bump tmp from 0.2.5 to 0.2.7 ([#253](https://github.com/browserbase/sdk-node/issues/253)) ([4451651](https://github.com/browserbase/sdk-node/commit/44516513246c49f3ee972062d9791b08dbd99992))
+
+## [2.28.0](https://github.com/browserbase/sdk-node/compare/v2.27.0...v2.28.0) (2026-11-17)
+
+
+### Features
+
+* **api:** api-types: stop rejecting valid URLs on /v1/fetch ([8bbd54a](https://github.com/browserbase/sdk-node/commit/8bbd54a00630d54a18cdb3cc4d4871aa6f5ba42e))
+* **api:** Publish search filter params in SDK and docs specs ([0b24196](https://github.com/browserbase/sdk-node/commit/0b2419676bf08b48353ae726f4f2f60fb5f6ee02))
+
+
+### Chores
+
+* **internal:** resolve node-fetch to the SDK shim in resource tests ([#236](https://github.com/browserbase/sdk-node/issues/236)) ([666694e](https://github.com/browserbase/sdk-node/commit/666694e507ac6088d79d39ffd513a5ecd74e5e78))
+
+
+### Documentation
+
+* Add copy and link for new search api params ([4069e84](https://github.com/browserbase/sdk-node/commit/4069e84f86eee9b62b4be1992d4cf4af9d09b86a))
+
 ## [2.27.0](https://github.com/browserbase/sdk-node/compare/v2.26.0...v2.27.0) (2026-11-13)
 
 
