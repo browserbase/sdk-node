@@ -6,7 +6,7 @@ import * as Core from '../core';
 
 export class StaticProxies extends APIResource {
   /**
-   * List enabled static proxy IDs assigned to your organization, newest first.
+   * List the IDs of static proxies assigned to your organization, newest first.
    */
   list(
     query?: StaticProxyListParams,
@@ -26,7 +26,7 @@ export class StaticProxies extends APIResource {
 
 export interface StaticProxyListResponse {
   /**
-   * IDs of enabled static proxies. Use as proxyId when creating a session.
+   * IDs of your static proxies. Use as proxyId when creating a session.
    */
   data: Array<string>;
 
