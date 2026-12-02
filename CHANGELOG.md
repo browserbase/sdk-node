@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.30.0](https://github.com/browserbase/sdk-node/compare/v2.29.0...v2.30.0) (2026-12-01)
+
+
+### Features
+
+* **api:** fetch accepts allowedDomains ([#258](https://github.com/browserbase/sdk-node/issues/258)) ([e9e8798](https://github.com/browserbase/sdk-node/commit/e9e879841bb6b7ec74073c8ba31779dca0e185f2))
+* **api:** webhooks can subscribe to sessions.navigations.blocked ([#260](https://github.com/browserbase/sdk-node/issues/260)) ([b100c2d](https://github.com/browserbase/sdk-node/commit/b100c2dbc5e2e67bfb6607825b31158a7a31670d))
+
 ## [2.29.0](https://github.com/browserbase/sdk-node/compare/v2.28.0...v2.29.0) (2026-11-19)
 
 

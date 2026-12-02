@@ -544,7 +544,8 @@ export namespace SessionCreateParams {
   }
 
   /**
-   * Details a Stagehand client sends about itself. Unknown keys are rejected.
+   * Details a Stagehand client sends about itself. The API returns 400 for keys it
+   * does not recognize.
    */
   export interface StagehandSettings {
     /**
