@@ -34,8 +34,7 @@ export interface StaticProxy {
   id: string;
 
   /**
-   * The IP address websites saw the last time Browserbase checked this proxy. The
-   * provider can change it. Missing until a check succeeds.
+   * The IP address websites see for this proxy.
    */
   ip?: string;
 }
