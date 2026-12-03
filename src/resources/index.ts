@@ -69,6 +69,12 @@ export {
   type SessionSetLabelsParams,
 } from './sessions/sessions';
 export {
+  StaticProxies,
+  type StaticProxy,
+  type StaticProxyListResponse,
+  type StaticProxyListParams,
+} from './static-proxies';
+export {
   Webhooks,
   type Webhook,
   type WebhookCreateResponse,
