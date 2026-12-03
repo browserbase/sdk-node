@@ -416,6 +416,13 @@ export namespace SessionCreateParams {
      */
     verified?: boolean;
 
+    /**
+     * The page's size. Without one, a session's page is 2560x1440, or 1280x720 with
+     * Verified (384x696 for mobile, 800x1200 for tablet). A Verified session keeps a
+     * custom viewport, up to 3840x2160, only if Browserbase turns on custom viewports
+     * for your project; otherwise it gets its platform's default. Any session's
+     * viewport is at most 16384x16384.
+     */
     viewport?: BrowserSettings.Viewport;
   }
 
@@ -432,16 +439,23 @@ export namespace SessionCreateParams {
       persist?: boolean;
     }
 
+    /**
+     * The page's size. Without one, a session's page is 2560x1440, or 1280x720 with
+     * Verified (384x696 for mobile, 800x1200 for tablet). A Verified session keeps a
+     * custom viewport, up to 3840x2160, only if Browserbase turns on custom viewports
+     * for your project; otherwise it gets its platform's default. Any session's
+     * viewport is at most 16384x16384.
+     */
     export interface Viewport {
       /**
-       * The height of the browser.
+       * The height of the page in CSS pixels.
        */
-      height?: number;
+      height: number;
 
       /**
-       * The width of the browser.
+       * The width of the page in CSS pixels.
        */
-      width?: number;
+      width: number;
     }
   }
 
