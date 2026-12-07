@@ -16,16 +16,27 @@ Methods:
 
 Types:
 
-- <code><a href="./src/resources/contexts.ts">Context</a></code>
-- <code><a href="./src/resources/contexts.ts">ContextCreateResponse</a></code>
-- <code><a href="./src/resources/contexts.ts">ContextUpdateResponse</a></code>
+- <code><a href="./src/resources/contexts/contexts.ts">Context</a></code>
+- <code><a href="./src/resources/contexts/contexts.ts">ContextCreateResponse</a></code>
+- <code><a href="./src/resources/contexts/contexts.ts">ContextUpdateResponse</a></code>
 
 Methods:
 
-- <code title="post /v1/contexts">client.contexts.<a href="./src/resources/contexts.ts">create</a>({ ...params }) -> ContextCreateResponse</code>
-- <code title="get /v1/contexts/{id}">client.contexts.<a href="./src/resources/contexts.ts">retrieve</a>(id) -> Context</code>
-- <code title="put /v1/contexts/{id}">client.contexts.<a href="./src/resources/contexts.ts">update</a>(id) -> ContextUpdateResponse</code>
-- <code title="delete /v1/contexts/{id}">client.contexts.<a href="./src/resources/contexts.ts">delete</a>(id) -> void</code>
+- <code title="post /v1/contexts">client.contexts.<a href="./src/resources/contexts/contexts.ts">create</a>({ ...params }) -> ContextCreateResponse</code>
+- <code title="get /v1/contexts/{id}">client.contexts.<a href="./src/resources/contexts/contexts.ts">retrieve</a>(id) -> Context</code>
+- <code title="put /v1/contexts/{id}">client.contexts.<a href="./src/resources/contexts/contexts.ts">update</a>(id) -> ContextUpdateResponse</code>
+- <code title="delete /v1/contexts/{id}">client.contexts.<a href="./src/resources/contexts/contexts.ts">delete</a>(id) -> void</code>
+
+## Cookies
+
+Types:
+
+- <code><a href="./src/resources/contexts/cookies.ts">ContextCookie</a></code>
+- <code><a href="./src/resources/contexts/cookies.ts">CookieListResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/contexts/{id}/cookies">client.contexts.cookies.<a href="./src/resources/contexts/cookies.ts">list</a>(id) -> CookieListResponse</code>
 
 # Downloads
 
