@@ -5,8 +5,8 @@ import * as Core from '../../core';
 
 export class Cookies extends APIResource {
   /**
-   * Lists the cookies a Context's last persisted session saved, without their
-   * values. Returns 404 when the Context has no saved cookie details yet.
+   * Lists a Context's saved cookies, without their values. Returns 404 when the
+   * Context has no saved cookies yet.
    */
   list(id: string, options?: Core.RequestOptions): Core.APIPromise<CookieListResponse> {
     return this._client.get(`/v1/contexts/${id}/cookies`, options);
@@ -47,7 +47,7 @@ export interface CookieListResponse {
   cookies: Array<ContextCookie>;
 
   /**
-   * When the Context's cookies were last saved.
+   * When the cookies were saved.
    */
   savedAt: string;
 }
