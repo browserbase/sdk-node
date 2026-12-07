@@ -47,7 +47,7 @@ export interface CookieListResponse {
   cookies: Array<ContextCookie>;
 
   /**
-   * When the cookies were saved.
+   * When the Context's cookies were last saved.
    */
   savedAt: string;
 }
