@@ -154,6 +154,14 @@ export interface Session {
   endedAt?: string;
 
   /**
+   * The navigation policy the Session ran under: the one sent as
+   * `browserSettings.riskPolicyId`, or the project's default when none was sent.
+   * Absent when the Session ran without a navigation policy. Not returned when
+   * listing Sessions.
+   */
+  navigationPolicyId?: string;
+
+  /**
    * Size of the browser used for the session.
    */
   size?: 'regular' | 'large' | 'xlarge';
