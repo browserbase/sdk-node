@@ -159,7 +159,7 @@ export interface Session {
    * Absent when the Session ran without a navigation policy. Not returned when
    * listing Sessions.
    */
-  navigationPolicyId?: string;
+  riskPolicyId?: string;
 
   /**
    * Size of the browser used for the session.
