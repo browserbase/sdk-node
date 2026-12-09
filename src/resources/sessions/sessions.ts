@@ -101,9 +101,8 @@ export class Sessions extends APIResource {
   }
 
   /**
-   * Permanently delete Browserbase-managed S3 session logs, recordings, and CDP logs
-   * for an ended session. Repeating the request is safe, including after a partial
-   * failure.
+   * Permanently delete recording artifacts and CDP logs for a finished session.
+   * Repeating the request is safe, including after a partial failure.
    */
   deleteArtifacts(id: string, options?: Core.RequestOptions): Core.APIPromise<void> {
     return this._client.delete(`/v1/sessions/${id}/artifacts`, {
