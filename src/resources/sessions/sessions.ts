@@ -319,10 +319,9 @@ export interface SessionCreateParams {
   api_timeout?: number;
 
   /**
-   * User metadata to attach to the session. Use a flat JSON object with string
-   * values, at most 20 top-level fields, and at most 512 characters. The API
-   * enforces the new shape and field limits as they roll out. See
-   * [Session Metadata](/platform/browser/core-features/session-metadata).
+   * Attach a flat JSON object with string values to organize and filter sessions.
+   * See [Session Metadata](/platform/browser/core-features/session-metadata) for
+   * examples and limits.
    */
   userMetadata?: { [key: string]: unknown };
 }
