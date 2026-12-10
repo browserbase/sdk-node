@@ -156,7 +156,7 @@ export interface Session {
   /**
    * The navigation policy the Session ran under: the `browserSettings.riskPolicyId`
    * you sent, or your project's default if you sent none. Absent when the Session
-   * ran without a navigation policy. List Sessions doesn't return it.
+   * ran without a navigation policy.
    */
   riskPolicyId?: string;
 
