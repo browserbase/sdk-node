@@ -22,7 +22,7 @@ export {
   type ContextCreateResponse,
   type ContextUpdateResponse,
   type ContextCreateParams,
-} from './contexts';
+} from './contexts/contexts';
 export { DownloadsOffsetPage, Downloads, type Download, type DownloadListParams } from './downloads';
 export { Extensions, type Extension, type ExtensionCreateParams } from './extensions';
 export { FetchAPI, type FetchAPICreateResponse, type FetchAPICreateParams } from './fetch-api';

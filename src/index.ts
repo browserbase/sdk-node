@@ -13,13 +13,6 @@ import {
   CertificateListResponse,
   Certificates,
 } from './resources/certificates';
-import {
-  Context,
-  ContextCreateParams,
-  ContextCreateResponse,
-  ContextUpdateResponse,
-  Contexts,
-} from './resources/contexts';
 import { Download, DownloadListParams, Downloads, DownloadsOffsetPage } from './resources/downloads';
 import { Extension, ExtensionCreateParams, Extensions } from './resources/extensions';
 import { FetchAPI, FetchAPICreateParams, FetchAPICreateResponse } from './resources/fetch-api';
@@ -76,6 +69,13 @@ import {
   AgentUpdateResponse,
   Agents,
 } from './resources/agents/agents';
+import {
+  Context,
+  ContextCreateParams,
+  ContextCreateResponse,
+  ContextUpdateResponse,
+  Contexts,
+} from './resources/contexts/contexts';
 import { Functions } from './resources/functions/functions';
 import {
   Session,
