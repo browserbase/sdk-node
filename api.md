@@ -289,3 +289,4 @@ Methods:
 - <code title="patch /v1/navigation-policies/{id}">client.navigationPolicies.<a href="./src/resources/navigation-policies.ts">update</a>(id, { ...params }) -> NavigationPolicy</code>
 - <code title="get /v1/navigation-policies">client.navigationPolicies.<a href="./src/resources/navigation-policies.ts">list</a>() -> NavigationPolicyListResponse</code>
 - <code title="delete /v1/navigation-policies/{id}">client.navigationPolicies.<a href="./src/resources/navigation-policies.ts">delete</a>(id) -> void</code>
+- <code title="get /v1/navigation-policies/{id}/versions/{version}">client.navigationPolicies.<a href="./src/resources/navigation-policies.ts">retrieveVersion</a>(id, version) -> NavigationPolicy</code>
