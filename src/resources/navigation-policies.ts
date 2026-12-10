@@ -58,7 +58,8 @@ export class NavigationPolicies extends APIResource {
   /**
    * Retrieve a navigation policy as one of its versions left it. Use the
    * `riskPolicy` of a session to see the rules that session ran under, even after
-   * you update or delete the policy. `updatedAt` is when that version was written.
+   * you update or delete the policy. `updatedAt` is the time you made the change
+   * that created that version.
    */
   retrieveVersion(
     id: string,
