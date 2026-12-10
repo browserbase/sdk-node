@@ -319,8 +319,9 @@ export interface SessionCreateParams {
   api_timeout?: number;
 
   /**
-   * Arbitrary user metadata to attach to the session. To learn more about user
-   * metadata, see [User Metadata](/features/sessions#user-metadata).
+   * Attach a flat JSON object with string values to organize and filter sessions.
+   * See [Session Metadata](/platform/browser/core-features/session-metadata) for
+   * examples and limits.
    */
   userMetadata?: { [key: string]: unknown };
 }
