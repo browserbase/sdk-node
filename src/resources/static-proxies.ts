@@ -54,8 +54,15 @@ export interface StaticProxyListResponse {
 }
 
 export interface StaticProxyListParams {
+  /**
+   * Pagination cursor. Pass the nextCursor from the previous response to fetch the
+   * next page. Omit to start from the first page.
+   */
   cursor?: string;
 
+  /**
+   * Maximum number of results to return.
+   */
   limit?: number;
 }
 
