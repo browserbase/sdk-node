@@ -76,6 +76,7 @@ import {
   ContextUpdateResponse,
   Contexts,
 } from './resources/contexts/contexts';
+import { Emails } from './resources/emails/emails';
 import { Functions } from './resources/functions/functions';
 import {
   Session,
@@ -235,6 +236,7 @@ export class Browserbase extends Core.APIClient {
   sessions: API.Sessions = new API.Sessions(this);
   agents: API.Agents = new API.Agents(this);
   webhooks: API.Webhooks = new API.Webhooks(this);
+  emails: API.Emails = new API.Emails(this);
   navigationPolicies: API.NavigationPolicies = new API.NavigationPolicies(this);
 
   /**
@@ -295,6 +297,7 @@ Browserbase.StaticProxies = StaticProxies;
 Browserbase.Sessions = Sessions;
 Browserbase.Agents = Agents;
 Browserbase.Webhooks = Webhooks;
+Browserbase.Emails = Emails;
 Browserbase.NavigationPolicies = NavigationPolicies;
 
 export declare namespace Browserbase {
@@ -416,6 +419,8 @@ export declare namespace Browserbase {
     type WebhookListParams as WebhookListParams,
     type WebhookRotateSecretParams as WebhookRotateSecretParams,
   };
+
+  export { Emails as Emails };
 
   export {
     NavigationPolicies as NavigationPolicies,
