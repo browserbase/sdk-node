@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.31.0](https://github.com/browserbase/sdk-node/compare/v2.30.0...v2.31.0) (2026-12-11)
+
+
+### Features
+
+* **api:** Add public Function delete and recover routes ([cc1a589](https://github.com/browserbase/sdk-node/commit/cc1a5897d43c22e59f54af317779e128e344d123))
+* **api:** Add public static proxy retrieval ([196fa60](https://github.com/browserbase/sdk-node/commit/196fa60b4a2e942484f96ef404305643f034fa05))
+* **api:** session responses return the navigation policy the session ran under ([a2cd5b0](https://github.com/browserbase/sdk-node/commit/a2cd5b03813c84d49eb870a8a308fbe45dcdd5a2))
+* **api:** Webhook event types: x-public flag; register emails.messages.received (internal) ([f6bf57e](https://github.com/browserbase/sdk-node/commit/f6bf57e6d267015593d26f95328e19a3a09ad1f9))
+
+
+### Bug Fixes
+
+* **api:** session responses do not return riskPolicyId yet (reverts [#16923](https://github.com/browserbase/sdk-node/issues/16923)) ([4e0e68b](https://github.com/browserbase/sdk-node/commit/4e0e68b2bf9051f141f67ea38de40a46b0c576f3))
+
 ## [2.30.0](https://github.com/browserbase/sdk-node/compare/v2.29.0...v2.30.0) (2026-12-01)
 
 
