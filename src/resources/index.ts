@@ -24,6 +24,7 @@ export {
   type ContextCreateParams,
 } from './contexts/contexts';
 export { DownloadsOffsetPage, Downloads, type Download, type DownloadListParams } from './downloads';
+export { Emails } from './emails/emails';
 export { Extensions, type Extension, type ExtensionCreateParams } from './extensions';
 export { FetchAPI, type FetchAPICreateResponse, type FetchAPICreateParams } from './fetch-api';
 export { Functions } from './functions/functions';
