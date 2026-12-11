@@ -286,6 +286,50 @@ Methods:
 - <code title="delete /v1/webhooks/{id}">client.webhooks.<a href="./src/resources/webhooks.ts">delete</a>(id) -> void</code>
 - <code title="post /v1/webhooks/{id}/secret">client.webhooks.<a href="./src/resources/webhooks.ts">rotateSecret</a>(id, { ...params }) -> WebhookRotateSecretResponse</code>
 
+# Emails
+
+## Inboxes
+
+Types:
+
+- <code><a href="./src/resources/emails/inboxes/inboxes.ts">Inbox</a></code>
+- <code><a href="./src/resources/emails/inboxes/inboxes.ts">InboxListResponse</a></code>
+
+Methods:
+
+- <code title="post /v1/emails/inboxes">client.emails.inboxes.<a href="./src/resources/emails/inboxes/inboxes.ts">create</a>({ ...params }) -> Inbox</code>
+- <code title="get /v1/emails/inboxes/{id}">client.emails.inboxes.<a href="./src/resources/emails/inboxes/inboxes.ts">retrieve</a>(id) -> Inbox</code>
+- <code title="patch /v1/emails/inboxes/{id}">client.emails.inboxes.<a href="./src/resources/emails/inboxes/inboxes.ts">update</a>(id, { ...params }) -> Inbox</code>
+- <code title="get /v1/emails/inboxes">client.emails.inboxes.<a href="./src/resources/emails/inboxes/inboxes.ts">list</a>({ ...params }) -> InboxListResponse</code>
+- <code title="delete /v1/emails/inboxes/{id}">client.emails.inboxes.<a href="./src/resources/emails/inboxes/inboxes.ts">delete</a>(id) -> void</code>
+
+### Messages
+
+Types:
+
+- <code><a href="./src/resources/emails/inboxes/messages.ts">InboxMessage</a></code>
+- <code><a href="./src/resources/emails/inboxes/messages.ts">MessageListResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/emails/inboxes/{id}/messages">client.emails.inboxes.messages.<a href="./src/resources/emails/inboxes/messages.ts">list</a>(id, { ...params }) -> MessageListResponse</code>
+
+## Domains
+
+Types:
+
+- <code><a href="./src/resources/emails/domains.ts">EmailDomain</a></code>
+- <code><a href="./src/resources/emails/domains.ts">ListedEmailDomain</a></code>
+- <code><a href="./src/resources/emails/domains.ts">DomainListResponse</a></code>
+
+Methods:
+
+- <code title="post /v1/emails/domains">client.emails.domains.<a href="./src/resources/emails/domains.ts">create</a>({ ...params }) -> EmailDomain</code>
+- <code title="get /v1/emails/domains/{id}">client.emails.domains.<a href="./src/resources/emails/domains.ts">retrieve</a>(id) -> EmailDomain</code>
+- <code title="get /v1/emails/domains">client.emails.domains.<a href="./src/resources/emails/domains.ts">list</a>({ ...params }) -> DomainListResponse</code>
+- <code title="delete /v1/emails/domains/{id}">client.emails.domains.<a href="./src/resources/emails/domains.ts">delete</a>(id) -> void</code>
+- <code title="post /v1/emails/domains/{id}/verify">client.emails.domains.<a href="./src/resources/emails/domains.ts">verify</a>(id) -> EmailDomain</code>
+
 # NavigationPolicies
 
 Types:
