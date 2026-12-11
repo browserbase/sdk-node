@@ -5,6 +5,7 @@
 
 ### Features
 
+* **sessions:** Delete a finished session’s recording artifacts and CDP logs with `sessions.deleteArtifacts(id)`. ([9bb4d1f](https://github.com/browserbase/sdk-node/commit/9bb4d1febd1ee0aa00542537d36f119f0e030683))
 * **api:** Add public Function delete and recover routes ([cc1a589](https://github.com/browserbase/sdk-node/commit/cc1a5897d43c22e59f54af317779e128e344d123))
 * **api:** Add public static proxy retrieval ([196fa60](https://github.com/browserbase/sdk-node/commit/196fa60b4a2e942484f96ef404305643f034fa05))
 * **api:** session responses return the navigation policy the session ran under ([a2cd5b0](https://github.com/browserbase/sdk-node/commit/a2cd5b03813c84d49eb870a8a308fbe45dcdd5a2))
