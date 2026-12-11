@@ -10,7 +10,7 @@ const client = new Browserbase({
 
 describe('resource messages', () => {
   test('list', async () => {
-    const responsePromise = client.inboxes.messages.list('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc');
+    const responsePromise = client.emails.inboxes.messages.list('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc');
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -23,7 +23,7 @@ describe('resource messages', () => {
   test('list: request options instead of params are passed correctly', async () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
-      client.inboxes.messages.list('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', {
+      client.emails.inboxes.messages.list('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', {
         path: '/_stainless_unknown_path',
       }),
     ).rejects.toThrow(Browserbase.NotFoundError);
@@ -32,7 +32,7 @@ describe('resource messages', () => {
   test('list: request options and params are passed correctly', async () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
-      client.inboxes.messages.list(
+      client.emails.inboxes.messages.list(
         'E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc',
         {
           cursor: 'x',

@@ -10,7 +10,7 @@ const client = new Browserbase({
 
 describe('resource inboxes', () => {
   test('create: only required params', async () => {
-    const responsePromise = client.inboxes.create({ address: 'dev@stainless.com' });
+    const responsePromise = client.emails.inboxes.create({ address: 'dev@stainless.com' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -21,11 +21,11 @@ describe('resource inboxes', () => {
   });
 
   test('create: required and optional params', async () => {
-    const response = await client.inboxes.create({ address: 'dev@stainless.com', name: 'x' });
+    const response = await client.emails.inboxes.create({ address: 'dev@stainless.com', name: 'x' });
   });
 
   test('retrieve', async () => {
-    const responsePromise = client.inboxes.retrieve('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc');
+    const responsePromise = client.emails.inboxes.retrieve('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc');
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -38,12 +38,16 @@ describe('resource inboxes', () => {
   test('retrieve: request options instead of params are passed correctly', async () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
-      client.inboxes.retrieve('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', { path: '/_stainless_unknown_path' }),
+      client.emails.inboxes.retrieve('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', {
+        path: '/_stainless_unknown_path',
+      }),
     ).rejects.toThrow(Browserbase.NotFoundError);
   });
 
   test('update: only required params', async () => {
-    const responsePromise = client.inboxes.update('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', { name: 'x' });
+    const responsePromise = client.emails.inboxes.update('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', {
+      name: 'x',
+    });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -54,11 +58,13 @@ describe('resource inboxes', () => {
   });
 
   test('update: required and optional params', async () => {
-    const response = await client.inboxes.update('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', { name: 'x' });
+    const response = await client.emails.inboxes.update('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', {
+      name: 'x',
+    });
   });
 
   test('list', async () => {
-    const responsePromise = client.inboxes.list();
+    const responsePromise = client.emails.inboxes.list();
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -70,7 +76,7 @@ describe('resource inboxes', () => {
 
   test('list: request options instead of params are passed correctly', async () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
-    await expect(client.inboxes.list({ path: '/_stainless_unknown_path' })).rejects.toThrow(
+    await expect(client.emails.inboxes.list({ path: '/_stainless_unknown_path' })).rejects.toThrow(
       Browserbase.NotFoundError,
     );
   });
@@ -78,12 +84,12 @@ describe('resource inboxes', () => {
   test('list: request options and params are passed correctly', async () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
-      client.inboxes.list({ cursor: 'x', limit: 1 }, { path: '/_stainless_unknown_path' }),
+      client.emails.inboxes.list({ cursor: 'x', limit: 1 }, { path: '/_stainless_unknown_path' }),
     ).rejects.toThrow(Browserbase.NotFoundError);
   });
 
   test('delete', async () => {
-    const responsePromise = client.inboxes.delete('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc');
+    const responsePromise = client.emails.inboxes.delete('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc');
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -96,7 +102,9 @@ describe('resource inboxes', () => {
   test('delete: request options instead of params are passed correctly', async () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
-      client.inboxes.delete('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', { path: '/_stainless_unknown_path' }),
+      client.emails.inboxes.delete('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', {
+        path: '/_stainless_unknown_path',
+      }),
     ).rejects.toThrow(Browserbase.NotFoundError);
   });
 });

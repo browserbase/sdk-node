@@ -10,7 +10,7 @@ const client = new Browserbase({
 
 describe('resource domains', () => {
   test('create: only required params', async () => {
-    const responsePromise = client.inboxes.domains.create({ domain: 'x' });
+    const responsePromise = client.emails.domains.create({ domain: 'x' });
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -21,11 +21,11 @@ describe('resource domains', () => {
   });
 
   test('create: required and optional params', async () => {
-    const response = await client.inboxes.domains.create({ domain: 'x' });
+    const response = await client.emails.domains.create({ domain: 'x' });
   });
 
   test('retrieve', async () => {
-    const responsePromise = client.inboxes.domains.retrieve('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc');
+    const responsePromise = client.emails.domains.retrieve('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc');
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -38,14 +38,14 @@ describe('resource domains', () => {
   test('retrieve: request options instead of params are passed correctly', async () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
-      client.inboxes.domains.retrieve('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', {
+      client.emails.domains.retrieve('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', {
         path: '/_stainless_unknown_path',
       }),
     ).rejects.toThrow(Browserbase.NotFoundError);
   });
 
   test('list', async () => {
-    const responsePromise = client.inboxes.domains.list();
+    const responsePromise = client.emails.domains.list();
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -57,7 +57,7 @@ describe('resource domains', () => {
 
   test('list: request options instead of params are passed correctly', async () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
-    await expect(client.inboxes.domains.list({ path: '/_stainless_unknown_path' })).rejects.toThrow(
+    await expect(client.emails.domains.list({ path: '/_stainless_unknown_path' })).rejects.toThrow(
       Browserbase.NotFoundError,
     );
   });
@@ -65,12 +65,32 @@ describe('resource domains', () => {
   test('list: request options and params are passed correctly', async () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
-      client.inboxes.domains.list({ cursor: 'x', limit: 1 }, { path: '/_stainless_unknown_path' }),
+      client.emails.domains.list({ cursor: 'x', limit: 1 }, { path: '/_stainless_unknown_path' }),
+    ).rejects.toThrow(Browserbase.NotFoundError);
+  });
+
+  test('delete', async () => {
+    const responsePromise = client.emails.domains.delete('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc');
+    const rawResponse = await responsePromise.asResponse();
+    expect(rawResponse).toBeInstanceOf(Response);
+    const response = await responsePromise;
+    expect(response).not.toBeInstanceOf(Response);
+    const dataAndResponse = await responsePromise.withResponse();
+    expect(dataAndResponse.data).toBe(response);
+    expect(dataAndResponse.response).toBe(rawResponse);
+  });
+
+  test('delete: request options instead of params are passed correctly', async () => {
+    // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
+    await expect(
+      client.emails.domains.delete('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', {
+        path: '/_stainless_unknown_path',
+      }),
     ).rejects.toThrow(Browserbase.NotFoundError);
   });
 
   test('verify', async () => {
-    const responsePromise = client.inboxes.domains.verify('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc');
+    const responsePromise = client.emails.domains.verify('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc');
     const rawResponse = await responsePromise.asResponse();
     expect(rawResponse).toBeInstanceOf(Response);
     const response = await responsePromise;
@@ -83,7 +103,7 @@ describe('resource domains', () => {
   test('verify: request options instead of params are passed correctly', async () => {
     // ensure the request options are being passed correctly by passing an invalid HTTP method in order to cause an error
     await expect(
-      client.inboxes.domains.verify('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', {
+      client.emails.domains.verify('E1CB97d8-Ddf3-aAae-0Afa-1A3C33cFaADc', {
         path: '/_stainless_unknown_path',
       }),
     ).rejects.toThrow(Browserbase.NotFoundError);

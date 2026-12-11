@@ -24,17 +24,10 @@ export {
   type ContextCreateParams,
 } from './contexts/contexts';
 export { DownloadsOffsetPage, Downloads, type Download, type DownloadListParams } from './downloads';
+export { Emails } from './emails/emails';
 export { Extensions, type Extension, type ExtensionCreateParams } from './extensions';
 export { FetchAPI, type FetchAPICreateResponse, type FetchAPICreateParams } from './fetch-api';
 export { Functions } from './functions/functions';
-export {
-  Inboxes,
-  type Inbox,
-  type InboxListResponse,
-  type InboxCreateParams,
-  type InboxUpdateParams,
-  type InboxListParams,
-} from './inboxes/inboxes';
 export {
   Labels,
   type Label,

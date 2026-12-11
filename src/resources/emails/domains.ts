@@ -6,11 +6,11 @@ import * as Core from '../../core';
 
 export class Domains extends APIResource {
   create(body: DomainCreateParams, options?: Core.RequestOptions): Core.APIPromise<EmailDomain> {
-    return this._client.post('/v1/inboxes/domains', { body, ...options });
+    return this._client.post('/v1/emails/domains', { body, ...options });
   }
 
   retrieve(id: string, options?: Core.RequestOptions): Core.APIPromise<EmailDomain> {
-    return this._client.get(`/v1/inboxes/domains/${id}`, options);
+    return this._client.get(`/v1/emails/domains/${id}`, options);
   }
 
   list(query?: DomainListParams, options?: Core.RequestOptions): Core.APIPromise<DomainListResponse>;
@@ -22,11 +22,18 @@ export class Domains extends APIResource {
     if (isRequestOptions(query)) {
       return this.list({}, query);
     }
-    return this._client.get('/v1/inboxes/domains', { query, ...options });
+    return this._client.get('/v1/emails/domains', { query, ...options });
+  }
+
+  delete(id: string, options?: Core.RequestOptions): Core.APIPromise<void> {
+    return this._client.delete(`/v1/emails/domains/${id}`, {
+      ...options,
+      headers: { Accept: '*/*', ...options?.headers },
+    });
   }
 
   verify(id: string, options?: Core.RequestOptions): Core.APIPromise<EmailDomain> {
-    return this._client.post(`/v1/inboxes/domains/${id}/verify`, options);
+    return this._client.post(`/v1/emails/domains/${id}/verify`, options);
   }
 }
 

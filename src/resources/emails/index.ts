@@ -8,6 +8,7 @@ export {
   type DomainCreateParams,
   type DomainListParams,
 } from './domains';
+export { Emails } from './emails';
 export {
   Inboxes,
   type Inbox,
@@ -15,5 +16,4 @@ export {
   type InboxCreateParams,
   type InboxUpdateParams,
   type InboxListParams,
-} from './inboxes';
-export { Messages, type InboxMessage, type MessageListResponse, type MessageListParams } from './messages';
+} from './inboxes/index';

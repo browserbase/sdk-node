@@ -1,34 +1,24 @@
 // File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-import { APIResource } from '../../resource';
-import { isRequestOptions } from '../../core';
-import * as Core from '../../core';
-import * as DomainsAPI from './domains';
-import {
-  DomainCreateParams,
-  DomainListParams,
-  DomainListResponse,
-  Domains,
-  EmailDomain,
-  ListedEmailDomain,
-} from './domains';
+import { APIResource } from '../../../resource';
+import { isRequestOptions } from '../../../core';
+import * as Core from '../../../core';
 import * as MessagesAPI from './messages';
 import { InboxMessage, MessageListParams, MessageListResponse, Messages } from './messages';
 
 export class Inboxes extends APIResource {
   messages: MessagesAPI.Messages = new MessagesAPI.Messages(this._client);
-  domains: DomainsAPI.Domains = new DomainsAPI.Domains(this._client);
 
   create(body: InboxCreateParams, options?: Core.RequestOptions): Core.APIPromise<Inbox> {
-    return this._client.post('/v1/inboxes', { body, ...options });
+    return this._client.post('/v1/emails/inboxes', { body, ...options });
   }
 
   retrieve(id: string, options?: Core.RequestOptions): Core.APIPromise<Inbox> {
-    return this._client.get(`/v1/inboxes/${id}`, options);
+    return this._client.get(`/v1/emails/inboxes/${id}`, options);
   }
 
   update(id: string, body: InboxUpdateParams, options?: Core.RequestOptions): Core.APIPromise<Inbox> {
-    return this._client.patch(`/v1/inboxes/${id}`, { body, ...options });
+    return this._client.patch(`/v1/emails/inboxes/${id}`, { body, ...options });
   }
 
   list(query?: InboxListParams, options?: Core.RequestOptions): Core.APIPromise<InboxListResponse>;
@@ -40,11 +30,11 @@ export class Inboxes extends APIResource {
     if (isRequestOptions(query)) {
       return this.list({}, query);
     }
-    return this._client.get('/v1/inboxes', { query, ...options });
+    return this._client.get('/v1/emails/inboxes', { query, ...options });
   }
 
   delete(id: string, options?: Core.RequestOptions): Core.APIPromise<void> {
-    return this._client.delete(`/v1/inboxes/${id}`, {
+    return this._client.delete(`/v1/emails/inboxes/${id}`, {
       ...options,
       headers: { Accept: '*/*', ...options?.headers },
     });
@@ -132,7 +122,6 @@ export interface InboxListParams {
 }
 
 Inboxes.Messages = Messages;
-Inboxes.Domains = Domains;
 
 export declare namespace Inboxes {
   export {
@@ -148,14 +137,5 @@ export declare namespace Inboxes {
     type InboxMessage as InboxMessage,
     type MessageListResponse as MessageListResponse,
     type MessageListParams as MessageListParams,
-  };
-
-  export {
-    Domains as Domains,
-    type EmailDomain as EmailDomain,
-    type ListedEmailDomain as ListedEmailDomain,
-    type DomainListResponse as DomainListResponse,
-    type DomainCreateParams as DomainCreateParams,
-    type DomainListParams as DomainListParams,
   };
 }
