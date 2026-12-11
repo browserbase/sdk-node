@@ -28,6 +28,14 @@ export { Extensions, type Extension, type ExtensionCreateParams } from './extens
 export { FetchAPI, type FetchAPICreateResponse, type FetchAPICreateParams } from './fetch-api';
 export { Functions } from './functions/functions';
 export {
+  Inboxes,
+  type Inbox,
+  type InboxListResponse,
+  type InboxCreateParams,
+  type InboxUpdateParams,
+  type InboxListParams,
+} from './inboxes/inboxes';
+export {
   Labels,
   type Label,
   type LabelListResponse,

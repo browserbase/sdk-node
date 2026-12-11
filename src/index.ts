@@ -78,6 +78,14 @@ import {
 } from './resources/contexts/contexts';
 import { Functions } from './resources/functions/functions';
 import {
+  Inbox,
+  InboxCreateParams,
+  InboxListParams,
+  InboxListResponse,
+  InboxUpdateParams,
+  Inboxes,
+} from './resources/inboxes/inboxes';
+import {
   Session,
   SessionCreateParams,
   SessionCreateResponse,
@@ -235,6 +243,7 @@ export class Browserbase extends Core.APIClient {
   sessions: API.Sessions = new API.Sessions(this);
   agents: API.Agents = new API.Agents(this);
   webhooks: API.Webhooks = new API.Webhooks(this);
+  inboxes: API.Inboxes = new API.Inboxes(this);
   navigationPolicies: API.NavigationPolicies = new API.NavigationPolicies(this);
 
   /**
@@ -295,6 +304,7 @@ Browserbase.StaticProxies = StaticProxies;
 Browserbase.Sessions = Sessions;
 Browserbase.Agents = Agents;
 Browserbase.Webhooks = Webhooks;
+Browserbase.Inboxes = Inboxes;
 Browserbase.NavigationPolicies = NavigationPolicies;
 
 export declare namespace Browserbase {
@@ -415,6 +425,15 @@ export declare namespace Browserbase {
     type WebhookUpdateParams as WebhookUpdateParams,
     type WebhookListParams as WebhookListParams,
     type WebhookRotateSecretParams as WebhookRotateSecretParams,
+  };
+
+  export {
+    Inboxes as Inboxes,
+    type Inbox as Inbox,
+    type InboxListResponse as InboxListResponse,
+    type InboxCreateParams as InboxCreateParams,
+    type InboxUpdateParams as InboxUpdateParams,
+    type InboxListParams as InboxListParams,
   };
 
   export {
