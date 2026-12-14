@@ -232,7 +232,7 @@ export interface NavigationPolicy {
    * update it. A session records the version it ran under, which you can read back
    * with Get a Navigation Policy Version.
    */
-  version: number;
+  version?: number;
 }
 
 export namespace NavigationPolicy {
