@@ -459,6 +459,20 @@ export namespace RunCreateParams {
      */
     allowedDomains?: Array<string>;
 
+    /**
+     * CSS selector for a custom image CAPTCHA the session should solve. Set it with
+     * `captchaInputSelector`. See
+     * [Custom CAPTCHA solving](/platform/identity/captcha-solving#custom-captcha-solving).
+     */
+    captchaImageSelector?: string;
+
+    /**
+     * CSS selector for the input that receives the solved custom image CAPTCHA. Set it
+     * with `captchaImageSelector`. See
+     * [Custom CAPTCHA solving](/platform/identity/captcha-solving#custom-captcha-solving).
+     */
+    captchaInputSelector?: string;
+
     context?: BrowserSettings.Context;
 
     /**
