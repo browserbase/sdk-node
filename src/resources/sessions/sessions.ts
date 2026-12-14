@@ -101,6 +101,17 @@ export class Sessions extends APIResource {
   }
 
   /**
+   * Permanently delete recording artifacts and CDP logs for a finished session.
+   * Repeating the request is safe, including after a partial failure.
+   */
+  deleteArtifacts(id: string, options?: Core.RequestOptions): Core.APIPromise<void> {
+    return this._client.delete(`/v1/sessions/${id}/artifacts`, {
+      ...options,
+      headers: { Accept: '*/*', ...options?.headers },
+    });
+  }
+
+  /**
    * Atomically replace a session's labels. Returns the response after the assignment
    * commits.
    */
@@ -185,10 +196,10 @@ export namespace Session {
 
     /**
      * The version of the policy the Session ran under. A policy starts at version 1
-     * and each update makes the next one. Absent for a Session created before policies
-     * had versions.
+     * and each update makes the next one. A Session created before policies had
+     * versions reports 1, the policy as it stood when versions began.
      */
-    version?: number;
+    version: number;
   }
 }
 
