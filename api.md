@@ -142,17 +142,6 @@ Methods:
 - <code title="delete /v1/secrets/{id}">client.secrets.<a href="./src/resources/secrets.ts">delete</a>(id) -> void</code>
 - <code title="get /v1/secrets/keypair">client.secrets.<a href="./src/resources/secrets.ts">getPublicKey</a>() -> SecretsKeypair</code>
 
-# StaticProxies
-
-Types:
-
-- <code><a href="./src/resources/static-proxies.ts">StaticProxy</a></code>
-- <code><a href="./src/resources/static-proxies.ts">StaticProxyListResponse</a></code>
-
-Methods:
-
-- <code title="get /v1/static-proxies">client.staticProxies.<a href="./src/resources/static-proxies.ts">list</a>({ ...params }) -> StaticProxyListResponse</code>
-
 # Sessions
 
 Types:
@@ -171,7 +160,6 @@ Methods:
 - <code title="post /v1/sessions/{id}">client.sessions.<a href="./src/resources/sessions/sessions.ts">update</a>(id, { ...params }) -> Session</code>
 - <code title="get /v1/sessions">client.sessions.<a href="./src/resources/sessions/sessions.ts">list</a>({ ...params }) -> SessionListResponse</code>
 - <code title="get /v1/sessions/{id}/debug">client.sessions.<a href="./src/resources/sessions/sessions.ts">debug</a>(id, { ...params }) -> SessionLiveURLs</code>
-- <code title="delete /v1/sessions/{id}/artifacts">client.sessions.<a href="./src/resources/sessions/sessions.ts">deleteArtifacts</a>(id) -> void</code>
 - <code title="put /v1/sessions/{id}/labels">client.sessions.<a href="./src/resources/sessions/sessions.ts">setLabels</a>(id, { ...params }) -> SessionSetLabelsResponse</code>
 
 ## Downloads
@@ -287,50 +275,6 @@ Methods:
 - <code title="delete /v1/webhooks/{id}">client.webhooks.<a href="./src/resources/webhooks.ts">delete</a>(id) -> void</code>
 - <code title="post /v1/webhooks/{id}/secret">client.webhooks.<a href="./src/resources/webhooks.ts">rotateSecret</a>(id, { ...params }) -> WebhookRotateSecretResponse</code>
 
-# Emails
-
-## Inboxes
-
-Types:
-
-- <code><a href="./src/resources/emails/inboxes/inboxes.ts">Inbox</a></code>
-- <code><a href="./src/resources/emails/inboxes/inboxes.ts">InboxListResponse</a></code>
-
-Methods:
-
-- <code title="post /v1/emails/inboxes">client.emails.inboxes.<a href="./src/resources/emails/inboxes/inboxes.ts">create</a>({ ...params }) -> Inbox</code>
-- <code title="get /v1/emails/inboxes/{id}">client.emails.inboxes.<a href="./src/resources/emails/inboxes/inboxes.ts">retrieve</a>(id) -> Inbox</code>
-- <code title="patch /v1/emails/inboxes/{id}">client.emails.inboxes.<a href="./src/resources/emails/inboxes/inboxes.ts">update</a>(id, { ...params }) -> Inbox</code>
-- <code title="get /v1/emails/inboxes">client.emails.inboxes.<a href="./src/resources/emails/inboxes/inboxes.ts">list</a>({ ...params }) -> InboxListResponse</code>
-- <code title="delete /v1/emails/inboxes/{id}">client.emails.inboxes.<a href="./src/resources/emails/inboxes/inboxes.ts">delete</a>(id) -> void</code>
-
-### Messages
-
-Types:
-
-- <code><a href="./src/resources/emails/inboxes/messages.ts">InboxMessage</a></code>
-- <code><a href="./src/resources/emails/inboxes/messages.ts">MessageListResponse</a></code>
-
-Methods:
-
-- <code title="get /v1/emails/inboxes/{id}/messages">client.emails.inboxes.messages.<a href="./src/resources/emails/inboxes/messages.ts">list</a>(id, { ...params }) -> MessageListResponse</code>
-
-## Domains
-
-Types:
-
-- <code><a href="./src/resources/emails/domains.ts">EmailDomain</a></code>
-- <code><a href="./src/resources/emails/domains.ts">ListedEmailDomain</a></code>
-- <code><a href="./src/resources/emails/domains.ts">DomainListResponse</a></code>
-
-Methods:
-
-- <code title="post /v1/emails/domains">client.emails.domains.<a href="./src/resources/emails/domains.ts">create</a>({ ...params }) -> EmailDomain</code>
-- <code title="get /v1/emails/domains/{id}">client.emails.domains.<a href="./src/resources/emails/domains.ts">retrieve</a>(id) -> EmailDomain</code>
-- <code title="get /v1/emails/domains">client.emails.domains.<a href="./src/resources/emails/domains.ts">list</a>({ ...params }) -> DomainListResponse</code>
-- <code title="delete /v1/emails/domains/{id}">client.emails.domains.<a href="./src/resources/emails/domains.ts">delete</a>(id) -> void</code>
-- <code title="post /v1/emails/domains/{id}/verify">client.emails.domains.<a href="./src/resources/emails/domains.ts">verify</a>(id) -> EmailDomain</code>
-
 # NavigationPolicies
 
 Types:
@@ -345,3 +289,4 @@ Methods:
 - <code title="patch /v1/navigation-policies/{id}">client.navigationPolicies.<a href="./src/resources/navigation-policies.ts">update</a>(id, { ...params }) -> NavigationPolicy</code>
 - <code title="get /v1/navigation-policies">client.navigationPolicies.<a href="./src/resources/navigation-policies.ts">list</a>() -> NavigationPolicyListResponse</code>
 - <code title="delete /v1/navigation-policies/{id}">client.navigationPolicies.<a href="./src/resources/navigation-policies.ts">delete</a>(id) -> void</code>
+- <code title="get /v1/navigation-policies/{id}/versions/{version}">client.navigationPolicies.<a href="./src/resources/navigation-policies.ts">retrieveVersion</a>(id, version) -> NavigationPolicy</code>
