@@ -104,7 +104,8 @@ export interface MessageListParams {
   limit?: number;
 
   /**
-   * Return only messages stored strictly after this RFC 3339 time.
+   * Return only messages stored strictly after this time, such as the newest
+   * `storedAt` you have seen.
    */
   storedAfter?: string;
 }

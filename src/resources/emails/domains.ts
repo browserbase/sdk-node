@@ -164,8 +164,8 @@ export interface DomainListResponse {
 
 export interface DomainCreateParams {
   /**
-   * The domain to connect, such as `agents.example.com`. It must not be a public
-   * suffix, such as `com` or `co.uk`.
+   * The domain to connect, such as `agents.example.com`. A domain or subdomain you
+   * own works; a public suffix on its own, such as `com` or `co.uk`, does not.
    */
   domain: string;
 }
