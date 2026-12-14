@@ -26,6 +26,8 @@ describe('resource runs', () => {
       agentId: 'agentId',
       browserSettings: {
         allowedDomains: ['string'],
+        captchaImageSelector: 'captchaImageSelector',
+        captchaInputSelector: 'captchaInputSelector',
         context: { id: 'id', persist: true },
         ignoreCertificateErrors: true,
         logSession: true,
