@@ -413,7 +413,9 @@ export namespace SessionCreateParams {
 
     /**
      * Size of the browser. Larger sizes provide more resources to improve performance
-     * for intensive tasks. Defaults to `regular`.
+     * for intensive tasks. Defaults to `regular`. `large` and `xlarge` sessions are
+     * recorded as a single video of all tabs; see
+     * [Large and xlarge sessions](https://docs.browserbase.com/platform/browser/observability/session-replay#large-and-xlarge-sessions).
      */
     size?: 'regular' | 'large' | 'xlarge';
 
