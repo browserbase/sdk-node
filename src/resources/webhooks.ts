@@ -104,7 +104,7 @@ export interface Webhook {
   endpoint: string;
 
   /**
-   * Event types this webhook subscribes to. Unknown types are rejected.
+   * Event types this webhook subscribes to.
    */
   eventTypes: Array<
     | 'functions.builds.running'

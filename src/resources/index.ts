@@ -22,7 +22,7 @@ export {
   type ContextCreateResponse,
   type ContextUpdateResponse,
   type ContextCreateParams,
-} from './contexts';
+} from './contexts/contexts';
 export { DownloadsOffsetPage, Downloads, type Download, type DownloadListParams } from './downloads';
 export { Extensions, type Extension, type ExtensionCreateParams } from './extensions';
 export { FetchAPI, type FetchAPICreateResponse, type FetchAPICreateParams } from './fetch-api';
@@ -68,6 +68,12 @@ export {
   type SessionDebugParams,
   type SessionSetLabelsParams,
 } from './sessions/sessions';
+export {
+  StaticProxies,
+  type StaticProxy,
+  type StaticProxyListResponse,
+  type StaticProxyListParams,
+} from './static-proxies';
 export {
   Webhooks,
   type Webhook,
