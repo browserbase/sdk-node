@@ -101,6 +101,17 @@ export class Sessions extends APIResource {
   }
 
   /**
+   * Permanently delete recording artifacts and CDP logs for a finished session.
+   * Repeating the request is safe, including after a partial failure.
+   */
+  deleteArtifacts(id: string, options?: Core.RequestOptions): Core.APIPromise<void> {
+    return this._client.delete(`/v1/sessions/${id}/artifacts`, {
+      ...options,
+      headers: { Accept: '*/*', ...options?.headers },
+    });
+  }
+
+  /**
    * Atomically replace a session's labels. Returns the response after the assignment
    * commits.
    */

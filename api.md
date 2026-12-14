@@ -171,6 +171,7 @@ Methods:
 - <code title="post /v1/sessions/{id}">client.sessions.<a href="./src/resources/sessions/sessions.ts">update</a>(id, { ...params }) -> Session</code>
 - <code title="get /v1/sessions">client.sessions.<a href="./src/resources/sessions/sessions.ts">list</a>({ ...params }) -> SessionListResponse</code>
 - <code title="get /v1/sessions/{id}/debug">client.sessions.<a href="./src/resources/sessions/sessions.ts">debug</a>(id, { ...params }) -> SessionLiveURLs</code>
+- <code title="delete /v1/sessions/{id}/artifacts">client.sessions.<a href="./src/resources/sessions/sessions.ts">deleteArtifacts</a>(id) -> void</code>
 - <code title="put /v1/sessions/{id}/labels">client.sessions.<a href="./src/resources/sessions/sessions.ts">setLabels</a>(id, { ...params }) -> SessionSetLabelsResponse</code>
 
 ## Downloads
