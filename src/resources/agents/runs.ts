@@ -357,22 +357,24 @@ export namespace RunListMessagesResponse {
     createdAt: string;
 
     /**
-     * An AI SDK response message (assistant or tool).
+     * An AI SDK message: assistant, tool, or user. A user message is what the Agent
+     * received when you resumed a run you paused, with your reply.
      */
     message: Data.Message;
   }
 
   export namespace Data {
     /**
-     * An AI SDK response message (assistant or tool).
+     * An AI SDK message: assistant, tool, or user. A user message is what the Agent
+     * received when you resumed a run you paused, with your reply.
      */
     export interface Message {
       /**
-       * Plain string (assistant text) or an array of typed parts.
+       * Plain string (assistant or user text) or an array of typed parts.
        */
       content: string | Array<Message.UnionMember1>;
 
-      role: 'assistant' | 'tool';
+      role: 'assistant' | 'tool' | 'user';
 
       [k: string]: unknown;
     }
