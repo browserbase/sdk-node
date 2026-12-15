@@ -43,12 +43,6 @@ import {
   SecretsKeypair,
 } from './resources/secrets';
 import {
-  StaticProxies,
-  StaticProxy,
-  StaticProxyListParams,
-  StaticProxyListResponse,
-} from './resources/static-proxies';
-import {
   Webhook,
   WebhookCreateParams,
   WebhookCreateResponse,
@@ -76,7 +70,6 @@ import {
   ContextUpdateResponse,
   Contexts,
 } from './resources/contexts/contexts';
-import { Emails } from './resources/emails/emails';
 import { Functions } from './resources/functions/functions';
 import {
   Session,
@@ -232,11 +225,9 @@ export class Browserbase extends Core.APIClient {
   projects: API.Projects = new API.Projects(this);
   search: API.Search = new API.Search(this);
   secrets: API.Secrets = new API.Secrets(this);
-  staticProxies: API.StaticProxies = new API.StaticProxies(this);
   sessions: API.Sessions = new API.Sessions(this);
   agents: API.Agents = new API.Agents(this);
   webhooks: API.Webhooks = new API.Webhooks(this);
-  emails: API.Emails = new API.Emails(this);
   navigationPolicies: API.NavigationPolicies = new API.NavigationPolicies(this);
 
   /**
@@ -293,11 +284,9 @@ Browserbase.Labels = Labels;
 Browserbase.Projects = Projects;
 Browserbase.Search = Search;
 Browserbase.Secrets = Secrets;
-Browserbase.StaticProxies = StaticProxies;
 Browserbase.Sessions = Sessions;
 Browserbase.Agents = Agents;
 Browserbase.Webhooks = Webhooks;
-Browserbase.Emails = Emails;
 Browserbase.NavigationPolicies = NavigationPolicies;
 
 export declare namespace Browserbase {
@@ -375,13 +364,6 @@ export declare namespace Browserbase {
   };
 
   export {
-    StaticProxies as StaticProxies,
-    type StaticProxy as StaticProxy,
-    type StaticProxyListResponse as StaticProxyListResponse,
-    type StaticProxyListParams as StaticProxyListParams,
-  };
-
-  export {
     Sessions as Sessions,
     type Session as Session,
     type SessionLiveURLs as SessionLiveURLs,
@@ -419,8 +401,6 @@ export declare namespace Browserbase {
     type WebhookListParams as WebhookListParams,
     type WebhookRotateSecretParams as WebhookRotateSecretParams,
   };
-
-  export { Emails as Emails };
 
   export {
     NavigationPolicies as NavigationPolicies,

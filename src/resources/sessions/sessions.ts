@@ -101,17 +101,6 @@ export class Sessions extends APIResource {
   }
 
   /**
-   * Permanently delete recording artifacts and CDP logs for a finished session.
-   * Repeating the request is safe, including after a partial failure.
-   */
-  deleteArtifacts(id: string, options?: Core.RequestOptions): Core.APIPromise<void> {
-    return this._client.delete(`/v1/sessions/${id}/artifacts`, {
-      ...options,
-      headers: { Accept: '*/*', ...options?.headers },
-    });
-  }
-
-  /**
    * Atomically replace a session's labels. Returns the response after the assignment
    * commits.
    */
@@ -165,6 +154,12 @@ export interface Session {
   endedAt?: string;
 
   /**
+   * The navigation policy the Session ran under. Absent when the Session ran without
+   * a navigation policy.
+   */
+  riskPolicy?: Session.RiskPolicy;
+
+  /**
    * Size of the browser used for the session.
    */
   size?: 'regular' | 'large' | 'xlarge';
@@ -174,6 +169,26 @@ export interface Session {
    * metadata, see [User Metadata](/features/sessions#user-metadata).
    */
   userMetadata?: { [key: string]: unknown };
+}
+
+export namespace Session {
+  /**
+   * The navigation policy the Session ran under. Absent when the Session ran without
+   * a navigation policy.
+   */
+  export interface RiskPolicy {
+    /**
+     * The navigation policy's ID: the `browserSettings.riskPolicyId` you sent, or your
+     * project's default if you sent none.
+     */
+    id: string;
+
+    /**
+     * The version of the policy the Session ran under. A policy starts at version 1
+     * and each update makes the next one.
+     */
+    version?: number;
+  }
 }
 
 export interface SessionLiveURLs {
