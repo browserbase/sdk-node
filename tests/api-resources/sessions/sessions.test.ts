@@ -48,7 +48,7 @@ describe('resource sessions', () => {
             size: 'regular',
             solveCaptchas: true,
             verified: true,
-            viewport: { height: 0, width: 0 },
+            viewport: { height: 1, width: 1 },
           },
           extensionId: 'extensionId',
           keepAlive: true,
