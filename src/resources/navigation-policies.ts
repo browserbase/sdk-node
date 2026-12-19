@@ -54,6 +54,21 @@ export class NavigationPolicies extends APIResource {
       headers: { Accept: '*/*', ...options?.headers },
     });
   }
+
+  /**
+   * Retrieve a navigation policy as one of its versions left it. Use the
+   * `riskPolicy` of a session to see the rules that session ran under, even after
+   * you update or delete the policy. `updatedAt` is the time you made the change
+   * that created that version. Version 1 is the policy when you created it, or as it
+   * stood when versions began for older policies.
+   */
+  retrieveVersion(
+    id: string,
+    version: number,
+    options?: Core.RequestOptions,
+  ): Core.APIPromise<NavigationPolicy> {
+    return this._client.get(`/v1/navigation-policies/${id}/versions/${version}`, options);
+  }
 }
 
 /**
@@ -212,6 +227,14 @@ export interface NavigationPolicy {
   unknownDomainBehavior: 'allow' | 'block';
 
   updatedAt: string;
+
+  /**
+   * Counts the policy's contents: one more each time you update it. Version 1 is the
+   * policy when you created it, or as it stood when versions began for older
+   * policies. A session records the version it ran under, which you can read back
+   * with Get a Navigation Policy Version.
+   */
+  version?: number;
 }
 
 export namespace NavigationPolicy {
