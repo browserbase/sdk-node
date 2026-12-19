@@ -165,6 +165,12 @@ export interface Session {
   endedAt?: string;
 
   /**
+   * The navigation policy the Session ran under. Absent when the Session ran without
+   * a navigation policy.
+   */
+  riskPolicy?: Session.RiskPolicy;
+
+  /**
    * Size of the browser used for the session.
    */
   size?: 'regular' | 'large' | 'xlarge';
@@ -174,6 +180,27 @@ export interface Session {
    * metadata, see [User Metadata](/features/sessions#user-metadata).
    */
   userMetadata?: { [key: string]: unknown };
+}
+
+export namespace Session {
+  /**
+   * The navigation policy the Session ran under. Absent when the Session ran without
+   * a navigation policy.
+   */
+  export interface RiskPolicy {
+    /**
+     * The navigation policy's ID: the `browserSettings.riskPolicyId` you sent, or your
+     * project's default if you sent none.
+     */
+    id: string;
+
+    /**
+     * The version of the policy the Session ran under. A policy starts at version 1
+     * and each update makes the next one. A Session that recorded no version
+     * reports 1.
+     */
+    version: number;
+  }
 }
 
 export interface SessionLiveURLs {
@@ -413,7 +440,9 @@ export namespace SessionCreateParams {
 
     /**
      * Size of the browser. Larger sizes provide more resources to improve performance
-     * for intensive tasks. Defaults to `regular`.
+     * for intensive tasks. Defaults to `regular`. Browserbase records `large` and
+     * `xlarge` sessions as a single video of all tabs; see
+     * [Large and xlarge sessions](https://docs.browserbase.com/platform/browser/observability/session-replay#large-and-xlarge-sessions).
      */
     size?: 'regular' | 'large' | 'xlarge';
 
