@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.32.0](https://github.com/browserbase/sdk-node/compare/v2.31.0...v2.32.0) (2026-12-22)
+
+
+### Features
+
+* **api:** sessions report the navigation policy version they ran under, and a policy's old versions can be read ([af447fb](https://github.com/browserbase/sdk-node/commit/af447fbd7b1cfa7ac1d7788a3dfc42780d35135e))
+* **api:** webhooks can subscribe to sessions.navigations.allowed ([588f2b5](https://github.com/browserbase/sdk-node/commit/588f2b52745e179f30eeaafc1a21ca7737ccac47))
+* Email API (private beta) with inboxes, messages, and domains ([49dc890](https://github.com/browserbase/sdk-node/commit/49dc8901f7bed8eb6107f74296cf7429b7f3ed4c))
+
+
+### Chores
+
+* add `AGENTS.md` for coding agent discoverability ([#263](https://github.com/browserbase/sdk-node/issues/263)) ([b569389](https://github.com/browserbase/sdk-node/commit/b5693897b3de9eaab0491e5f0a07be58b44615be))
+
+
+### Documentation
+
+* the API reference lists what a failed delete, a fetch over quota and a refused secret rotation answer ([24c98cf](https://github.com/browserbase/sdk-node/commit/24c98cf334ecb50650430252479d9c2ea4fce0b0))
+* the API reference states a session viewport's defaults and limits (1 to 16384 a side; SDK types now need both sides, as the API does) ([5b399e2](https://github.com/browserbase/sdk-node/commit/5b399e21aa5587a94627c66751198bd99a34e34c))
+* the function invoke reference lists only public browser settings (no change to what the API accepts) ([55942cc](https://github.com/browserbase/sdk-node/commit/55942cc54b83e64dfc382b600c08c6f4d5a88858))
+
 ## [2.31.0](https://github.com/browserbase/sdk-node/compare/v2.30.0...v2.31.0) (2026-12-11)
 
 
